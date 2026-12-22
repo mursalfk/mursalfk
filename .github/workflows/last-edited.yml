@@ -3,7 +3,7 @@ name: Last edited stamp
 
 on:
   schedule:
-    - cron: "0 1 * * *" # Daily 01:00 UTC = 06:00 PKT
+    - cron: "17 */3 * * *" # every 3 hours; extra runs are no-ops once the day is stamped
   workflow_dispatch: {}
 
 permissions:
@@ -24,9 +24,16 @@ jobs:
           COMMIT_NAME: ${{ vars.COMMIT_NAME }}
           COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL }}
         run: |
-          export STAMP="$(TZ=Asia/Karachi date '+%B %d, %Y')"
+          set -e
+          git config user.name "${COMMIT_NAME:-github-actions[bot]}"
+          git config user.email "${COMMIT_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
 
-          python3 - <<'PY'
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase
+
+            TODAY="$(TZ=Asia/Karachi date +%F)"
+            export STAMP="$(TZ=Asia/Karachi date '+%B %d, %Y')"
+            python3 - <<'PY'
           import os, re, pathlib
           p = pathlib.Path("README.md")
           text = p.read_text(encoding="utf-8")
@@ -43,14 +50,25 @@ jobs:
           p.write_text(text, encoding="utf-8")
           PY
 
-          if git diff --quiet -- README.md; then
-            echo "No change."
-            exit 0
-          fi
+            if git diff --quiet -- README.md; then
+              echo "No change."
+              exit 0
+            fi
 
-          git config user.name "${COMMIT_NAME:-github-actions[bot]}"
-          git config user.email "${COMMIT_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
-          git add README.md
-          git commit -m "chore: last edited $(TZ=Asia/Karachi date +%F)"
-          git pull --rebase
-          git push
+            # Pin the commit to 12:00 PKT of the stamped day so a late or early
+            # run still lands on the right day of the contribution graph.
+            export GIT_AUTHOR_DATE="$TODAY 12:00:00 +0500"
+            export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+
+            git add README.md
+            git commit -m "chore: last edited $TODAY"
+            if git push; then
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt), retrying..."
+            git reset --hard HEAD~1
+            sleep $((attempt * 5))
+          done
+
+          echo "Push failed after 5 attempts" >&2
+          exit 1
