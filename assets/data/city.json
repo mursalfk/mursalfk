@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:51:45.206093+00:00",
+  "generated_at": "2026-12-25T08:59:51.322931+00:00",
   "weeks": [
     [
       {
@@ -1563,9 +1563,9 @@
     ]
   ],
   "stats": {
-    "total_last_year": 252,
+    "total_last_year": 260,
     "followers": 133,
-    "merged_prs": 130,
+    "merged_prs": 132,
     "stars": 239,
     "forks": 42
   }
