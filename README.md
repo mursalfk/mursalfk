@@ -116,7 +116,11 @@ QriosityNet to 1,000+ users and secure portals for two insurance providers.
 ### Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [Mursal and Twenty Twenty-Six \| The year that deserves a name](https://dev.to/mursalfk/mursal-and-twenty-twenty-six-the-year-that-deserves-a-name-22pl) — Dec 30, 2026\n- [Prompt Regression Testing for LLM Apps: A Free CI Gate, Tested on 3 Real Models](https://dev.to/aws-builders/prompt-regression-testing-for-llm-apps-a-free-ci-gate-tested-on-3-real-models-1n22) — Nov 17, 2026\n- [How to Master AWS for AI?](https://dev.to/aws-builders/how-to-master-aws-for-ai-3la4) — Nov 7, 2026\n- [The Ledger That Charged Twice: S3 Lambda Idempotency](https://dev.to/aws-builders/the-ledger-that-charged-twice-s3-lambda-idempotency-3d4g) — Oct 21, 2026\n- [Can You Gaslight an AI About AWS? I Built a Game to Find Out](https://dev.to/aws-builders/can-you-gaslight-an-ai-about-aws-i-built-a-game-to-find-out-4o03) — Oct 13, 2026
+- [Mursal and Twenty Twenty-Six | The year that deserves a name](https://dev.to/mursalfk/mursal-and-twenty-twenty-six-the-year-that-deserves-a-name-22pl)
+- [Prompt Regression Testing for LLM Apps: A Free CI Gate, Tested on 3 Real Models](https://dev.to/aws-builders/prompt-regression-testing-for-llm-apps-a-free-ci-gate-tested-on-3-real-models-1n22)
+- [How to Master AWS for AI?](https://dev.to/aws-builders/how-to-master-aws-for-ai-3la4)
+- [The Ledger That Charged Twice: S3 Lambda Idempotency](https://dev.to/aws-builders/the-ledger-that-charged-twice-s3-lambda-idempotency-3d4g)
+- [Can You Gaslight an AI About AWS? I Built a Game to Find Out](https://dev.to/aws-builders/can-you-gaslight-an-ai-about-aws-i-built-a-game-to-find-out-4o03)
 <!-- BLOG-POST-LIST:END -->
 
 <sub>More at **[dev.to/mursalfk](https://dev.to/mursalfk)**</sub>
